@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Management System – Login</title>
+  <meta name="description" content="Login to Hostel Management System – manage rooms, fees and students efficiently." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-grid">
+    <!-- Left: Branding -->
+    <div class="hero-text">
+      <h1>🏠 <span>Smart Hostel</span><br>Management System</h1>
+      <p>A modern platform for hostel administrators and students to handle rooms, fees, and notifications effortlessly.</p>
+      <div class="hero-features">
+        <div class="hero-feature"><span class="icon">🏢</span> Room allocation & management</div>
+        <div class="hero-feature"><span class="icon">💳</span> Fee tracking & payment records</div>
+        <div class="hero-feature"><span class="icon">🔔</span> Automated notifications</div>
+        <div class="hero-feature"><span class="icon">👥</span> Role-based access control</div>
+      </div>
+    </div>
+
+    <!-- Right: Login Card -->
+    <div class="login-card">
+      <h2>Welcome Back 👋</h2>
+      <p class="subtitle">Sign in to your account to continue</p>
+
+      <!-- Role Selector -->
+      <div class="role-selector">
+        <button class="role-btn active" data-role="admin" id="roleAdmin">
+          <span class="role-icon">🛡️</span> Admin
+        </button>
+        <button class="role-btn" data-role="student" id="roleStudent">
+          <span class="role-icon">🎓</span> Student
+        </button>
+      </div>
+
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-control" type="email" id="email" placeholder="Enter your email" required autocomplete="email" />
+          <div class="form-error" id="emailError"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" type="password" id="password" placeholder="Enter your password" required autocomplete="current-password" />
+          <div class="form-error" id="passwordError"></div>
+        </div>
+        <div class="form-error" id="loginError" style="margin-bottom:12px;font-size:0.88rem;"></div>
+        <button class="btn btn-primary btn-lg" type="submit" id="loginBtn" style="width:100%;">
+          🔐 Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/js/utils.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

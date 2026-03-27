@@ -1,0 +1,8 @@
+node_modules/
+.env
+.DS_Store
+package-lock.json
+test_db.js
+test_http.js
+repair_db.js
+drop_maintenance.js

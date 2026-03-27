@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Management – Smart Hostel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="mainNavbar"></nav>
+
+  <div class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="/admin/dashboard.html">Admin</a>
+      <span class="sep">/</span>
+      <span class="current">Rooms</span>
+    </div>
+
+    <div class="container">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Room <span>Management</span></h1>
+          <p class="page-subtitle">Add, edit, and assign rooms to students.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="Modal.open('roomModal')">
+            ➕ Add New Room
+          </button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <div class="card">
+          <div class="table-toolbar">
+            <div class="search-box">
+              <span>🔍</span>
+              <input type="text" id="roomSearch" placeholder="Search rooms..." onkeyup="filterTable('roomTable', this.value)">
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="data-table" id="roomTable">
+              <thead>
+                <tr>
+                  <th>Room No.</th>
+                  <th>Type</th>
+                  <th>Capacity</th>
+                  <th>Floor</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Assigned Students</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="roomTableBody">
+                <tr>
+                  <td colspan="8" style="text-align:center;padding:40px;">Loading rooms...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Modal -->
+  <div class="modal-overlay" id="roomModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">🏢 Add New Room</h3>
+        <button class="modal-close" onclick="Modal.close('roomModal')">&times;</button>
+      </div>
+      <form id="roomForm">
+        <div class="modal-body">
+          <input type="hidden" id="roomId">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Room Number</label>
+              <input type="text" class="form-control" id="roomNumber" required placeholder="e.g. 101">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Type</label>
+              <select class="form-control" id="roomType">
+                <option value="Single">Single</option>
+                <option value="Double">Double</option>
+                <option value="Triple">Triple</option>
+                <option value="AC">AC Deluxe</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Capacity</label>
+              <input type="number" class="form-control" id="capacity" required min="1" max="4">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Floor</label>
+              <input type="number" class="form-control" id="floor" required min="1" max="10">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price per Month (₹)</label>
+            <input type="number" class="form-control" id="price" required min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amenities</label>
+            <input type="text" class="form-control" id="amenities" placeholder="e.g. WiFi, AC, Attached Bath">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="Modal.close('roomModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveRoomBtn">Save Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Room Options Modal -->
+  <div class="modal-overlay" id="deleteRoomModal">
+    <div class="modal" style="max-width: 450px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🗑️ Delete Options</h3>
+        <button class="modal-close" onclick="Modal.close('deleteRoomModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 15px; font-size: 0.95rem;">You can remove specific students from this room, or delete the entire room permanently.</p>
+        
+        <div id="roomStudentsList" style="margin-bottom: 20px;">
+           <!-- Dynamic list of students with remove buttons -->
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+          <p style="color: var(--error); font-weight: 600; margin-bottom: 10px; font-size: 0.9rem;">Danger Zone</p>
+          <button class="btn btn-danger" id="btnDeleteEntireRoom" style="width: 100%;">Delete Entire Room</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/admin/js/rooms.js"></script>
+</body>
+</html>

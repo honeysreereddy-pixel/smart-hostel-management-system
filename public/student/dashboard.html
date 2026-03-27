@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard – Smart Hostel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon">🏠</div>
+      Smart <span>Hostel</span>
+    </div>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="/student/dashboard.html" class="nav-link active">Dashboard</a></li>
+      <li class="nav-item"><a href="/student/fees.html" class="nav-link">My Fees</a></li>
+      <li class="nav-item"><a href="/student/profile.html" class="nav-link">Profile</a></li>
+      <li class="nav-item dropdown">
+        <div class="user-badge">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <span id="userName">Student</span>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item logout-btn">🚪 Logout</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/student/dashboard.html" class="mobile-nav-link active">Dashboard</a>
+    <a href="/student/fees.html" class="mobile-nav-link">My Fees</a>
+    <a href="/student/profile.html" class="mobile-nav-link">Profile</a>
+    <a href="#" class="mobile-nav-link logout-btn">Logout</a>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="/student/dashboard.html">Student</a>
+      <span class="sep">/</span>
+      <span class="current">Dashboard</span>
+    </div>
+
+    <div class="container">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Welcome back, <span id="welcomeName">Student</span></h1>
+          <p class="page-subtitle">Your hostel stay at a glance.</p>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <!-- Student Stats -->
+        <div class="stats-grid">
+          <div class="stat-card blue" onclick="location.href='/student/profile.html'" style="cursor: pointer;" title="View Profile">
+            <div class="stat-icon">🏢</div>
+            <div>
+              <div class="stat-value" id="dispRoom">—</div>
+              <div class="stat-label">Your Room</div>
+            </div>
+          </div>
+          <div class="stat-card green" onclick="location.href='/student/profile.html'" style="cursor: pointer;" title="View Profile">
+            <div class="stat-icon">👥</div>
+            <div>
+              <div class="stat-value" id="dispRoommates">0</div>
+              <div class="stat-label">Roommates</div>
+            </div>
+          </div>
+          <div class="stat-card orange" onclick="location.href='/student/fees.html'" style="cursor: pointer;" title="View Fees">
+            <div class="stat-icon">💳</div>
+            <div>
+              <div class="stat-value" id="dispFeeStatus">—</div>
+              <div class="stat-label">Fee Status (Current Month)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <!-- Room Info Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏢 Room Details</h3>
+            </div>
+            <div class="card-body">
+              <div class="info-row">
+                <div class="info-label">Room Number</div>
+                <div class="info-value" id="valRoomNumber">—</div>
+              </div>
+              <div class="info-row">
+                <div class="info-label">Room Type</div>
+                <div class="info-value" id="valRoomType">—</div>
+              </div>
+              <div class="info-row">
+                <div class="info-label">Floor</div>
+                <div class="info-value" id="valFloor">—</div>
+              </div>
+              <div class="info-row">
+                <div class="info-label">Amenities</div>
+                <div class="info-value" id="valAmenities">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🔔 Notifications</h3>
+              <div style="display: flex; gap: 8px;">
+                <a href="#" class="btn btn-ghost btn-sm" onclick="openAllNotifsModal()">View All</a>
+                <a href="#" class="btn btn-ghost btn-sm" id="readAllNotifs">Mark all as read</a>
+              </div>
+            </div>
+            <div class="card-body" style="padding:0">
+              <div class="notif-list" id="studentNotifs">
+                <div class="empty-state">
+                  <div class="empty-icon">⏳</div>
+                  <p>Loading...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/student/js/dashboard.js"></script>
+  <!-- All Notifications Modal -->
+  <div class="modal-overlay" id="allNotifsModal">
+    <div class="modal" style="max-width: 600px; max-height: 80vh; display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <h3 class="modal-title">🔔 All Notifications</h3>
+        <button class="modal-close" onclick="Modal.close('allNotifsModal')">✕</button>
+      </div>
+      <div class="modal-body" style="overflow-y: auto; padding: 0;">
+        <div class="notif-list" id="allNotifsList">
+          <div class="empty-state">Loading...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Dashboard – Smart Hostel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon">🏠</div>
+      Smart <span>Hostel</span>
+    </div>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="/manager/dashboard.html" class="nav-link active">Dashboard</a></li>
+      <li class="nav-item"><a href="/manager/rooms.html" class="nav-link">Rooms</a></li>
+      <li class="nav-item"><a href="/manager/maintenance.html" class="nav-link">Maintenance</a></li>
+      <li class="nav-item dropdown">
+        <div class="user-badge">
+          <div class="user-avatar" id="userAvatar">M</div>
+          <span id="userName">Manager</span>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item logout-btn">🚪 Logout</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/manager/dashboard.html" class="mobile-nav-link active">Dashboard</a>
+    <a href="/manager/rooms.html" class="mobile-nav-link">Rooms</a>
+    <a href="/manager/maintenance.html" class="mobile-nav-link">Maintenance</a>
+    <a href="#" class="mobile-nav-link logout-btn">Logout</a>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="/manager/dashboard.html">Manager</a>
+      <span class="sep">/</span>
+      <span class="current">Dashboard</span>
+    </div>
+
+    <div class="container">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Welcome, <span id="welcomeName">Manager</span> 👋</h1>
+          <p class="page-subtitle">Oversee hostel operations and maintenance.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="location.href='/manager/maintenance.html'">🛠️ Manage Maintenance</button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon">🏢</div>
+            <div>
+              <div class="stat-value" id="mgrTotalRooms">0</div>
+              <div class="stat-label">Total Rooms</div>
+            </div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">👥</div>
+            <div>
+              <div class="stat-value" id="mgrTotalStudents">0</div>
+              <div class="stat-label">Total Students</div>
+            </div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-icon">🛠️</div>
+            <div>
+              <div class="stat-value" id="mgrPendingMaint">0</div>
+              <div class="stat-label">Active Maintenance</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <!-- Room Occupancy -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏢 Room Occupancy</h3>
+              <a href="/manager/rooms.html" class="btn btn-ghost btn-sm">View All</a>
+            </div>
+            <div class="card-body">
+              <div id="occupancyList" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));gap:12px;">
+                <!-- Occupancy cards rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">⚡ Quick Actions</h3>
+            </div>
+            <div class="card-body">
+              <div class="quick-actions">
+                <div class="quick-action-card" onclick="location.href='/manager/rooms.html'">
+                  <div class="qa-icon">🔑</div>
+                  <h4>Assign Room</h4>
+                  <p>Manage room assignments</p>
+                </div>
+                <div class="quick-action-card" onclick="location.href='/manager/maintenance.html'">
+                  <div class="qa-icon">🛠️</div>
+                  <h4>Maintenance</h4>
+                  <p>Track repair requests</p>
+                </div>
+                <div class="quick-action-card" onclick="location.href='/manager/rooms.html'">
+                  <div class="qa-icon">📋</div>
+                  <h4>Room List</h4>
+                  <p>View all rooms</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/manager/js/dashboard.js"></script>
+</body>
+</html>

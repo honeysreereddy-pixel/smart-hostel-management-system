@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Management – Smart Hostel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="mainNavbar"></nav>
+
+  <div class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="/admin/dashboard.html">Admin</a>
+      <span class="sep">/</span>
+      <span class="current">Fees</span>
+    </div>
+
+    <div class="container">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Fee <span>Management</span></h1>
+          <p class="page-subtitle">Track payments, generate invoices, and send reminders.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="Modal.open('feeModal')">
+            ➕ Record New Fee
+          </button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <div class="card">
+          <div class="table-toolbar">
+            <div class="search-box">
+              <span>🔍</span>
+              <input type="text" id="feeSearch" placeholder="Search by student name..." onkeyup="filterTable('feeTable', this.value)">
+            </div>
+            <select class="filter-select" id="statusFilter" onchange="loadFees()">
+              <option value="all">All Status</option>
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          <div class="table-container">
+            <table class="data-table" id="feeTable">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Amount</th>
+                  <th>Month/Year</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Paid Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="feeTableBody">
+                <tr>
+                  <td colspan="7" style="text-align:center;padding:40px;">Loading fee records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fee Modal -->
+  <div class="modal-overlay" id="feeModal">
+    <div class="modal" style="max-width:450px">
+      <div class="modal-header">
+        <h3 class="modal-title">💳 Record Fee</h3>
+        <button class="modal-close" onclick="Modal.close('feeModal')">&times;</button>
+      </div>
+      <form id="feeForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Student</label>
+            <select class="form-control" id="feeStudent" required>
+              <option value="">Select student...</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Month</label>
+              <select class="form-control" id="feeMonth" required>
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Year</label>
+              <input type="number" class="form-control" id="feeYear" value="2026" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Amount (₹)</label>
+              <input type="number" class="form-control" id="feeAmount" required min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Due Date</label>
+              <input type="date" class="form-control" id="feeDueDate" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="Modal.close('feeModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveFeeBtn">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/admin/js/fees.js"></script>
+</body>
+</html>
